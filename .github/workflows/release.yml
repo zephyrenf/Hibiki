@@ -250,7 +250,7 @@ jobs:
               echo "::error::$svc pack is signed with $digest, not Hibiki's $VARIANT key"
               exit 1
             fi
-            cp "$packFile" out/
+            # packs stay out of the release: only the two APKs are published
           done
 
       - name: Keep the apk on the run
