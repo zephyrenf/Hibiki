@@ -39,9 +39,9 @@ enum class CloudProblem { Offline, SignedOut, WrongLogin, BadAddress, NotFound, 
 
 class CloudException(val problem: CloudProblem, cause: Throwable? = null) : Exception(problem.name, cause)
 
-/** how backups are named: mochy-backup-<phone>-<date>-<time>.zip, so each phone keeps and trims only its own */
+/** how backups are named: hibiki-backup-<phone>-<date>-<time>.zip, so each phone keeps and trims only its own */
 object BackupNames {
-    private const val Prefix = "mochy-backup-"
+    private const val Prefix = "hibiki-backup-"
     private const val Suffix = ".zip"
     private val Stamp = Regex("-\\d{8}-\\d{6}$")
 
@@ -60,9 +60,9 @@ object BackupNames {
     fun deviceOf(name: String): String = name.removePrefix(Prefix).removeSuffix(Suffix).replace(Stamp, "")
 }
 
-/** what a paired computer puts in the same folder: mochy-computer-<its link id>-<date>-<time>.json, its likes, plays and playlists */
+/** what a paired computer puts in the same folder: hibiki-computer-<its link id>-<date>-<time>.json, its likes, plays and playlists */
 object ComputerDropNames {
-    private const val Prefix = "mochy-computer-"
+    private const val Prefix = "hibiki-computer-"
     private const val Suffix = ".json"
 
     // the stamp at the end sorts by time, so the newest of one computer's is the last by name

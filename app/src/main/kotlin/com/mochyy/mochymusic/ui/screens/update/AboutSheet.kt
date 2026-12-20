@@ -116,7 +116,7 @@ private val LeadDevs =
     listOf(
         LeadDevEntry(
             name = "Himanshu",
-            githubUser = "zephyrenf",
+            githubUser = "zenswiift",
             devSpaceIndex = 0,
             fallbackAvatar = R.drawable.frame_51_3,
         ),
@@ -288,8 +288,8 @@ private val ExtraContributors = emptyList<ContributorEntry>()
 private val FallbackContributors =
     listOf(
         ContributorEntry(
-            login = "zephyrenf",
-            avatarUrl = githubAvatarUrl("zephyrenf"),
+            login = "zenswiift",
+            avatarUrl = githubAvatarUrl("zenswiift"),
             profileUrl = "https://github.com/zephyrenf",
         ),
     ) + ExtraContributors
