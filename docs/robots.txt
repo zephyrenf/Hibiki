@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mochy.fun/sitemap.xml
+Sitemap: https://zephyrenf.github.io/Hibiki/sitemap.xml

@@ -1,120 +1,119 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hibiki Changelog</title>
-<meta name="description" content="Release notes for every Hibiki Android and Desktop build.">
-<link rel="canonical" href="https://zenswiift.github.io/Hibiki/changelog.html">
-<meta property="og:title" content="Hibiki Changelog">
-<meta property="og:description" content="Release notes for every Hibiki Android and Desktop build.">
-<meta property="og:url" content="https://zenswiift.github.io/Hibiki/changelog.html">
-<meta property="og:image" content="https://zenswiift.github.io/Hibiki/assets/img/og.png">
-<meta property="og:image:width" content="956">
-<meta property="og:image:height" content="566">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — Hibiki</title>
+<meta name="description" content="Release notes for Hibiki, the open-source Android music player.">
+<meta property="og:title" content="Changelog — Hibiki">
+<meta property="og:description" content="Release notes for Hibiki, the open-source Android music player.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Hibiki">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e0e0f">
-<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:url" content="https://zephyrenf.github.io/Hibiki/changelog.html">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E9%9F%BF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261204c">
-<link rel="stylesheet" href="assets/css/home.css?v=20261204c">
-<link rel="stylesheet" href="assets/css/releases.css?v=20261204c">
-<script>document.documentElement.classList.add("js");</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060a;--bg2:#0a0c14;--card:#0e1119;--line:#1c2130;--text:#f2f4f8;--muted:#9aa3b5;--accent:#7dd3fc;--accent2:#a78bfa;--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(5,6,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);display:grid;place-items:center;font-size:18px;color:#fff;font-weight:700}
+.nav nav{display:flex;gap:26px;align-items:center}
+.nav nav a{color:var(--muted);font-size:.95rem;font-weight:500}
+.nav nav a:hover,.nav nav a.active{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);color:#fff!important;font-weight:600;padding:12px 24px;border-radius:999px;font-size:.95rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(99,102,241,.35);text-decoration:none}
+.btn.small{padding:8px 18px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)!important}
+.hero{text-align:center;padding:96px 0 72px;background:radial-gradient(720px 360px at 50% -60px,rgba(56,130,246,.22),transparent 70%),radial-gradient(560px 300px at 80% 0,rgba(139,92,246,.16),transparent 70%)}
+.hero .logo{width:84px;height:84px;border-radius:22px;font-size:44px;margin:0 auto 28px;box-shadow:0 18px 50px rgba(99,102,241,.4)}
+h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.03em;line-height:1.08;font-weight:800}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.25rem);max-width:620px;margin:20px auto 36px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.meta{color:var(--muted);font-size:.88rem;margin-top:18px}
+section{padding:72px 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;font-weight:750;text-align:center}
+.lead{color:var(--muted);text-align:center;max-width:600px;margin:14px auto 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#2c3550;transform:translateY(-2px)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:rgba(125,211,252,.1);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:1.08rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);font-weight:700;margin-bottom:14px}
+.step h3{margin-bottom:6px;font-size:1.02rem}.step p{color:var(--muted);font-size:.94rem}
+.prose{max-width:760px;margin:0 auto;padding:64px 24px 80px}
+.prose h1{font-size:clamp(2rem,5vw,2.8rem);margin-bottom:10px}
+.prose .updated{color:var(--muted);margin-bottom:40px;font-size:.92rem}
+.prose h2{text-align:left;font-size:1.3rem;margin:38px 0 12px}
+.prose p,.prose li{color:#c6ccd9;margin-bottom:12px}
+.prose ul{padding-left:22px}
+.prose code{background:#141927;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.9em}
+.release{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:28px;margin-bottom:18px}
+.release h3{font-size:1.15rem}.release .date{color:var(--muted);font-size:.88rem;margin-bottom:10px}
+.tag{display:inline-block;background:rgba(125,211,252,.12);color:var(--accent);border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600;margin-left:10px;vertical-align:2px}
+footer{border-top:1px solid var(--line);padding:48px 0 40px;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot a{color:var(--muted)}.foot a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){.nav nav a:not(.btn){display:none}.hero{padding:64px 0 56px}section{padding:52px 0}}
+</style>
 </head>
-<body class="dots home-page rel-page" data-page="changelog">
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">響</span>Hibiki</a>
+<nav><a href="index.html">Home</a><a href="download.html">Download</a><a href="changelog.html" class=active>Changelog</a><a href="privacy.html">Privacy</a><a class="btn small" href="https://github.com/zephyrenf/Hibiki/releases/latest">Download</a></nav>
+</div></header>
 
-<header class="topnav" id="topnav">
-  <nav class="wrap nav" aria-label="Main">
-    <div class="nav-left">
-      <a class="nav-logo" href="index.html" aria-label="Hibiki home">
-        <img src="assets/img/logo.svg" alt="" width="32" height="35">
-      </a>
-      <span class="nav-sep" aria-hidden="true"></span>
-      <a class="nav-gh" href="https://github.com/zephyrenf/Hibiki" aria-label="Hibiki on GitHub" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-      </a>
-    </div>
-    <button class="nav-toggle press" type="button" aria-label="Menu" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <div class="nav-links">
-      <a href="wiki/index.html">Docs</a><span aria-hidden="true"></span>
-      <a href="download.html">Download</a><span aria-hidden="true"></span>
-      <a href="index.html#community">Community</a>
-    </div>
-  </nav>
-</header>
+<main><div class="prose">
+<h1>Changelog</h1>
+<p class="updated">What changed in each Hibiki release. Full release notes and downloads are on <a href="https://github.com/zephyrenf/Hibiki/releases">GitHub Releases</a>.</p>
+<div class="release">
+<h3>Hibiki 1.0.1<span class="tag">Latest</span></h3>
+<p class="date">December 2026</p>
+<ul>
+<li>Complete Hibiki branding across the whole app — every screen, widget and notification.</li>
+<li>Cleaner support screen with direct links to the developer.</li>
+<li>New official website and privacy page.</li>
+<li>Export and backup files now carry the Hibiki name.</li>
+</ul>
+</div>
+<div class="release">
+<h3>Hibiki 1.0.0</h3>
+<p class="date">December 2026</p>
+<ul>
+<li>First public release of Hibiki.</li>
+<li>Streaming playback with queue, shuffle and repeat.</li>
+<li>Synced lyrics, studio equalizer and offline downloads.</li>
+<li>Modules, Material You theming and Android Auto support.</li>
+</ul>
+</div>
+<p><a class="btn" href="https://github.com/zephyrenf/Hibiki/releases/latest">Download the latest version</a></p>
+</div></main>
 
-<main>
-  <div class="rel-watermark" aria-hidden="true">CHANGES</div>
-
-  <div class="rel-wrap narrow">
-    <div class="rel-top-row">
-      <div class="platform-switch" role="group" aria-label="Choose changelog platform">
-        <button class="active" type="button" data-changelog-platform="android">Android <span class="platform-tag">Beta</span></button>
-        <button type="button" data-changelog-platform="desktop">Desktop <span class="platform-tag">Alpha</span></button>
-      </div>
-    </div>
-
-    <div class="rel-head">
-      <h1>Changelog</h1>
-      <p class="rel-intro">Every release, newest first - pulled straight from GitHub releases.</p>
-    </div>
-
-    <div id="changeSkeleton" class="rel-skeleton" role="status" aria-label="Loading changelog">
-      <div class="rel-skel short"></div>
-      <div class="rel-skel wide"></div>
-    </div>
-
-    <section id="changeError" class="rel-error" hidden>
-      <p>Release notes are temporarily unavailable from the GitHub API.</p>
-      <a id="changeGhLink" class="dl-ghost-btn press" href="https://github.com/zephyrenf/Hibiki/releases" target="_blank" rel="noopener noreferrer">Open GitHub Releases</a>
-    </section>
-
-    <div id="changeList" class="rel-timeline"></div>
-
-    <div class="rel-bottom">
-      <button id="moreChanges" class="dl-ghost-btn press" type="button" hidden>Load older releases</button>
-      <small>Full release history on <a href="https://github.com/zephyrenf/Hibiki/releases" target="_blank" rel="noopener noreferrer">Android GitHub</a> &middot; <a href="https://github.com/ryukeicii/Hibiki-Desktop/releases" target="_blank" rel="noopener noreferrer">Desktop GitHub</a></small>
-    </div>
-  </div>
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div>
-      <span class="brand-name"><img src="assets/img/logo.svg" alt="" width="30" height="33">Hibiki</span>
-      <small>not affiliated by google, apple, or other.</small>
-      <div class="year">2026</div>
-    </div>
-    <div class="foot-cols">
-      <nav class="foot-col" aria-label="Downloads">
-        <b>Download</b>
-        <a href="download.html">Hibiki for Android</a>
-        <a href="download-desktop.html">Hibiki for Desktop</a>
-        <a href="changelog.html">Changelog</a>
-      </nav>
-      <nav class="foot-col" aria-label="Resources">
-        <b>Resources</b>
-        <a href="wiki/index.html">Documentation</a>
-      </nav>
-      <nav class="foot-col" aria-label="Community">
-        <b>Community</b>
-        <a href="https://discord.gg/NTmqVphbRY" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a href="https://www.reddit.com/r/Hibiki/" target="_blank" rel="noopener noreferrer">Subreddit</a>
-      </nav>
-    </div>
-  </div>
-</footer>
-
-<script src="assets/js/site.js?v=20261204c" defer></script>
-<!-- marked renders release notes, DOMPurify sanitizes before innerHTML -->
-<script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
-<script src="assets/js/releases.js?v=20261207a" defer></script>
+<footer><div class="wrap foot">
+<div><a class="brand" href="index.html" style="font-size:1rem"><span class="logo" style="width:28px;height:28px;font-size:15px" aria-hidden="true">響</span>Hibiki</a>
+<p style="margin-top:12px">A sleek, open-source music player for Android,<br>built by <a href="https://github.com/zephyrenf">zephyrenf</a>. Licensed under GPL-3.0.</p></div>
+<nav aria-label="Footer">
+<a href="download.html">Download</a><a href="changelog.html">Changelog</a><a href="privacy.html">Privacy</a>
+<a href="https://github.com/zephyrenf/Hibiki">GitHub</a>
+<a href="https://www.instagram.com/levi.eclipsed">Instagram</a>
+<a href="https://www.instagram.com/zephyrenf">Instagram</a>
+<a href="https://buymeacoffee.com/levihimanshu">Support</a>
+</nav>
+</div></footer>
 </body>
 </html>
