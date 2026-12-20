@@ -72,7 +72,7 @@ object SocialRoutes {
     const val Profile = "social_profile/{handle}"
     const val Edit = "social_profile_edit"
     const val People = "social_people/{handle}/{list}"
-    const val PrivacyUrl = "https://zenswiift.github.io/Hibiki/privacy.html"
+    const val PrivacyUrl = "https://zephyrenf.github.io/Hibiki/privacy.html"
     const val OfficialReleasesUrl = "https://github.com/zephyrenf/Hibiki/releases"
 
     fun profile(handle: String) = "social_profile/${Uri.encode(handle)}"
