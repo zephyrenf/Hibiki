@@ -50,7 +50,7 @@ import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 
 const val KofiUrl = "https://github.com/zephyrenf"
 const val SocialBuzzUrl = "https://github.com/zephyrenf/Hibiki"
-const val BuyMeACoffeeUrl = "https://github.com/zephyrenf/Hibiki"
+const val BuyMeACoffeeUrl = "https://buymeacoffee.com/levihimanshu"
 
 // the title tucks up over her faded bottom by this much, like the mock
 private val TitleOverlap = 18.dp
