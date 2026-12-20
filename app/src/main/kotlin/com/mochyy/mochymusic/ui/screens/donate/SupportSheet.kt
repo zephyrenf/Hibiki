@@ -117,18 +117,16 @@ private fun SupportButtons(popup: PopupSheetState) {
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            DonatePillButton(
-                text = "Instagram @levi.eclipsed",
-                onClick = { context.openUrl("https://www.instagram.com/levi.eclipsed/") },
-                modifier = Modifier.weight(1f),
-            )
-            DonatePillButton(
-                text = "Instagram @zephyrenf",
-                onClick = { context.openUrl("https://www.instagram.com/zephyrenf/") },
-                modifier = Modifier.weight(1f),
-            )
-        }
+        DonatePillButton(
+            text = "Instagram",
+            onClick = { context.openUrl("https://www.instagram.com/levi.eclipsed/") },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        DonatePillButton(
+            text = "Instagram",
+            onClick = { context.openUrl("https://www.instagram.com/zephyrenf/") },
+            modifier = Modifier.fillMaxWidth(),
+        )
         DonatePillButton(
             text = stringResource(R.string.supplemental_support_dismiss),
             onClick = popup::dismiss,

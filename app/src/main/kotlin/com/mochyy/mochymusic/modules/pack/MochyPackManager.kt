@@ -197,7 +197,7 @@ internal object MochyPackManager {
             val reason = when {
                 signerSha256 == null -> "Community provider APKs need one verified signing certificate"
                 !PackSandbox.isSupported -> "Community packs need Android 8 or newer"
-                verified.index.nativeAbis.isNotEmpty() -> "Community packs can't bring native libraries, only packs signed by Mochy can"
+                verified.index.nativeAbis.isNotEmpty() -> "Community packs can't bring native libraries, only packs signed by Hibiki can"
                 dexCount == 0 -> "Pack has no code in it"
                 dexCount > 1 && Build.VERSION.SDK_INT < 27 -> "This pack needs Android 8.1 or newer"
                 else -> null

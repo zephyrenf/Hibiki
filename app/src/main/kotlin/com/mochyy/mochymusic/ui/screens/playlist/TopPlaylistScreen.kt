@@ -168,7 +168,7 @@ fun TopPlaylistScreen(
         searchPlaceholder = "Search your top songs",
         onBackClick = { navController.navigateUp() },
         onBackLongClick = { navController.backToMain() },
-        creator = "mochy",
+        creator = "Hibiki",
         onMoreClick = {
             menuState.show {
                 TopPlaylistMenu(

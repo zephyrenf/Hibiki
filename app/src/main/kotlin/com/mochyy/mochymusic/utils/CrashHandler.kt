@@ -42,7 +42,7 @@ class CrashHandler private constructor(
         }.toString()
 
         return buildString {
-            appendLine("mochy Crash Report")
+            appendLine("Hibiki Crash Report")
             appendLine("=".repeat(50))
             appendLine()
             appendLine("Manufacturer: ${Build.MANUFACTURER}")

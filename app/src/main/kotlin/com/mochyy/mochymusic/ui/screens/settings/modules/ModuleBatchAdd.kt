@@ -168,7 +168,7 @@ private fun packLine(pack: PreparedPack): String = stringResource(
 internal fun plainPackProblem(context: Context, reason: String): String {
     if (reason == context.getString(R.string.module_script_incompatible)) return reason
     val text = reason.lowercase()
-    val api = Regex("module api (\\d+), mochy expects api (\\d+)").find(text)
+    val api = Regex("module api (\\d+), (?:mochy|Hibiki) expects api (\\d+)", RegexOption.IGNORE_CASE).find(text)
     val id = when {
         text.contains("couldn't be read") || text.contains("does not exist") -> R.string.modules_pack_unreadable
         text.contains("exceeds") -> R.string.modules_pack_too_big
