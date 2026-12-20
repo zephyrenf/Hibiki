@@ -1,0 +1,1 @@
+Hibiki is a sleek, modern, open-source music player for Android by zephyrenf. Packed with features, and it doesn't collect your data.
