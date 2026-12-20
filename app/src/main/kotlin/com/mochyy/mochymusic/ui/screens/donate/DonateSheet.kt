@@ -48,8 +48,6 @@ import com.mochyy.mochymusic.ui.screens.update.openUrl
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 
-const val KofiUrl = "https://github.com/zephyrenf"
-const val SocialBuzzUrl = "https://github.com/zephyrenf/Hibiki"
 const val BuyMeACoffeeUrl = "https://buymeacoffee.com/levihimanshu"
 
 // the title tucks up over her faded bottom by this much, like the mock
@@ -127,20 +125,6 @@ private fun DonateSheetContent() {
 
             Spacer(Modifier.height(24.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                DonateLinkRow(
-                    title = stringResource(R.string.donate_kofi),
-                    icon = R.drawable.ic_kofi,
-                    iconSize = 22.dp,
-                    onClick = { context.openUrl(KofiUrl) },
-                )
-                DonateLinkRow(
-                    title = stringResource(R.string.donate_sociabuzz),
-                    subtitle = stringResource(R.string.donate_sociabuzz_desc),
-                    icon = R.drawable.link,
-                    iconSize = 16.dp,
-                    iconTint = Color.Black,
-                    onClick = { context.openUrl(SocialBuzzUrl) },
-                )
                 DonateLinkRow(
                     title = stringResource(R.string.donate_buymeacoffee),
                     icon = R.drawable.ic_bmc_logo,
