@@ -1,23 +1,82 @@
-# Hibiki
+<div align="center">
 
-A sleek, modern, open-source music player for Android by [zephyrenf](https://github.com/zephyrenf). Packed with features, and it doesn't collect your data.
+# Hibiki 響
 
-[![Downloads](https://shieldcn.dev/github/downloads/zephyrenf/Hibiki.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=fab387)](https://github.com/zephyrenf/Hibiki/releases)
-[![Stars](https://shieldcn.dev/github/stars/zephyrenf/Hibiki.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=f9e2af)](https://github.com/zephyrenf/Hibiki/stargazers)
-[![Release](https://shieldcn.dev/github/release/zephyrenf/Hibiki.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=cba6f7)](https://github.com/zephyrenf/Hibiki/releases/latest)
+**Music, the way it should sound.**
+
+A sleek, modern, open-source music player for Android — no ads, no tracking, no data collection.
+
+[![Latest release](https://img.shields.io/github/v/release/zephyrenf/Hibiki?label=release&color=111827)](https://github.com/zephyrenf/Hibiki/releases/latest)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-111827)](LICENSE)
+[![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-111827)](https://github.com/zephyrenf/Hibiki/releases/latest)
+[![Website](https://img.shields.io/badge/website-zephyrenf.github.io%2FHibiki-111827)](https://zephyrenf.github.io/Hibiki/)
+
+[**Download**](https://github.com/zephyrenf/Hibiki/releases/latest) ·
+[**Website**](https://zephyrenf.github.io/Hibiki/) ·
+[**Changelog**](https://zephyrenf.github.io/Hibiki/changelog.html) ·
+[**Privacy**](https://zephyrenf.github.io/Hibiki/privacy.html)
+
+</div>
+
+---
 
 ## Download
 
-Get the latest release from [GitHub Releases](https://github.com/zephyrenf/Hibiki/releases/latest).
+Get the latest build from [**GitHub Releases**](https://github.com/zephyrenf/Hibiki/releases/latest):
 
-## Build
+| Build | Who it's for |
+|---|---|
+| **arm64** (`app-arm64-foss-release.apk`) | Almost every modern Android phone — **recommended** |
+| **Universal** (`app-universal-foss-release.apk`) | Older or unusual devices; larger file |
+
+Requires **Android 7.0 (API 24)** or newer. Hibiki checks GitHub Releases for updates, so you always get the newest version from inside the app.
+
+## Features
+
+- **Streaming playback** with a fast, modern player and queue
+- **Synced lyrics** that follow the song line by line
+- **Studio equalizer** with fine-grained sound control
+- **Offline downloads** for listening without a connection
+- **Modules / extensions** to extend what the app can do
+- **Material You** design that adapts to your wallpaper and theme
+- **Android Auto** support for the car
+- **Private by design** — no ads, no tracking, your library stays on your device
+- **Open source** under GPL-3.0
+
+## Build from source
+
+Requirements: **JDK 21** and the Android SDK.
 
 ```bash
 git clone https://github.com/zephyrenf/Hibiki.git
 cd Hibiki
+
+# arm64 release build (recommended)
 ./gradlew :app:assembleArm64FossRelease
+
+# universal release build
+./gradlew :app:assembleUniversalFossRelease
 ```
+
+The APK is written to `app/build/outputs/apk/`. For a quick debug build, use `:app:assembleArm64FossDebug`.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+- Found a bug? [Open an issue](https://github.com/zephyrenf/Hibiki/issues) with your Android version, Hibiki version, and steps to reproduce it.
+- Sending a pull request? Keep changes focused, match the existing code style, and make sure the app still builds.
+
+## Support
+
+Hibiki is built and maintained by [zephyrenf](https://github.com/zephyrenf).
+
+- [Instagram](https://instagram.com/levi.eclipsed)
+- [Instagram](https://instagram.com/zephyrenf)
+- [Buy Me a Coffee](https://buymeacoffee.com/levihimanshu)
 
 ## License
 
-Hibiki is free and open-source software licensed under GPL-3.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for copyright and third-party notices.
+Hibiki is free and open-source software licensed under the [GNU General Public License v3.0](LICENSE).
+
+Hibiki is a modified version of Mochy Music by realidkroo and contributors; see [NOTICE](NOTICE) for copyright and third-party notices.
