@@ -1,0 +1,14 @@
+Hibiki
+Copyright (C) 2026 Himanshu (zephyrenf) and contributors
+
+Hibiki is a modified version of Mochy Music
+(https://github.com/realidkroo/Mochy-Music) by realidkroo and contributors,
+licensed under the GNU General Public License v3.0 (see LICENSE).
+Mochy Music itself builds on ViviMusic by vivizzz007 and other open-source
+projects; their copyright and license notices are kept in
+app/src/main/assets/licenses/third_party_notices.txt and in the source tree.
+
+Changes in this fork: rebranded to Hibiki (name, applicationId
+com.zephyrenf.hibiki, signing key, updater and release links point to
+zephyrenf/Hibiki); playback and pack behaviour intentionally kept identical
+to upstream.
