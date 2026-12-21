@@ -3,9 +3,16 @@
 package com.mochyy.mochymusic.ui.player
 
 import android.view.animation.AnimationUtils
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameMillis
 import androidx.media3.common.Player
 import com.mochyy.mochymusic.playback.PlayerConnection
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
@@ -118,4 +125,33 @@ class PlaybackClock(
         }
         return reported + (now - reportedAtMs).coerceAtMost(CarryMaxMs) * speed.toDouble()
     }
+}
+
+/**
+ * [clock] as snapshot state, updated every frame while playing, so line indices derived from it flip on
+ * the exact frame the word sweep reaches a line instead of up to 66ms late on the position poller.
+ * Read it only inside derivedStateOf: the derived value then notifies only when the line actually
+ * changes, so rows never recompose per frame. Sleeps while paused until play, a seek or a timing edit.
+ * The clock already carries the lyrics offset, so readers must not add it again.
+ */
+@Composable
+internal fun rememberFramePosition(clock: () -> Long): State<Long> {
+    val position = remember(clock) { mutableLongStateOf(clock()) }
+    LaunchedEffect(clock) {
+        var lastPos = Long.MIN_VALUE
+        while (true) {
+            var pos = 0L
+            withFrameMillis { pos = clock() }
+            if (pos != position.longValue) position.longValue = pos
+            if (pos == lastPos) {
+                if ((clock as? PlaybackClock)?.awaitIfPaused() == true) {
+                    lastPos = Long.MIN_VALUE
+                    continue
+                }
+                delay(120L)
+            }
+            lastPos = pos
+        }
+    }
+    return position
 }

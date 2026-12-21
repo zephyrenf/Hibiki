@@ -79,6 +79,7 @@ import androidx.media3.exoplayer.offline.Download.STATE_DOWNLOADING
 import androidx.media3.exoplayer.offline.Download.STATE_QUEUED
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.mochyy.mochymusic.module.catalog.AlbumItem
 import com.mochyy.mochymusic.module.catalog.ArtistItem
 import com.mochyy.mochymusic.module.catalog.PlaylistItem
@@ -135,6 +136,8 @@ private fun rememberThumbnailRequest(url: String?, sizePx: Int): Any? {
         ImageRequest.Builder(context)
             .data(resized)
             .size(sizePx)
+            // covers fade in instead of popping when they land; memory-cache hits still show instantly
+            .crossfade(180)
             .build()
     }
 }

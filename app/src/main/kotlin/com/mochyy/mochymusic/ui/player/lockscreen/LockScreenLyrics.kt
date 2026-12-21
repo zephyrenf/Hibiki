@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -67,6 +68,7 @@ import com.mochyy.mochymusic.ui.player.PlaybackClock
 import com.mochyy.mochymusic.ui.player.SweepProbe
 import com.mochyy.mochymusic.ui.player.TickerSlot
 import com.mochyy.mochymusic.ui.player.alignmentFor
+import com.mochyy.mochymusic.ui.player.rememberFramePosition
 import com.mochyy.mochymusic.ui.player.rememberLyricsMirrored
 import com.mochyy.mochymusic.ui.player.rememberShownLyric
 import com.mochyy.mochymusic.ui.player.smoothstepF
@@ -81,8 +83,6 @@ import com.mochyy.mochymusic.utils.rememberEnumPreference
 import com.mochyy.mochymusic.utils.rememberPreference
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.roundToInt
@@ -122,19 +122,19 @@ internal fun LockScreenFlowingLyrics(
     val connection = LocalPlayerConnection.current
     val positionProvider: () -> Long = remember(connection, live, fallbackPosition) {
         if (live && connection != null) {
-            val clock = PlaybackClock(connection) { connection.lyricsOffsetMs.value.toLong() }
-            clock::invoke
+            // the clock itself, not a bound reference, so the frame loop below can sleep while paused
+            PlaybackClock(connection) { connection.lyricsOffsetMs.value.toLong() }
         } else {
             { fallbackPosition.positionMs() }
         }
     }
 
     val slot = if (live && connection != null) {
-        val observed by remember(lines, connection) {
-            combine(connection.progressState, connection.lyricsOffsetMs) { progress, offsetMs ->
-                tickerSlot(lines, progress.position + offsetMs)
-            }.distinctUntilChanged()
-        }.collectAsState(initial = tickerSlot(lines, positionProvider()))
+        // frame clock, so the lock-screen line rolls over with its sweep instead of up to 66ms late
+        val framePosition = rememberFramePosition(positionProvider)
+        val observed by remember(lines) {
+            derivedStateOf { tickerSlot(lines, framePosition.value) }
+        }
         observed
     } else {
         remember(lines, fallbackPosition) {

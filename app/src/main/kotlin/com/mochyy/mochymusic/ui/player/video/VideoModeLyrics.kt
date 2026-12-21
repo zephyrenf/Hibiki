@@ -78,6 +78,7 @@ import com.mochyy.mochymusic.lyrics.LyricsUtils
 import com.mochyy.mochymusic.ui.player.LyricRow
 import com.mochyy.mochymusic.ui.player.LyricsAlignment
 import com.mochyy.mochymusic.ui.player.LyricsGlowLine
+import com.mochyy.mochymusic.ui.player.rememberFramePosition
 import com.mochyy.mochymusic.ui.player.rememberShownLyric
 import com.mochyy.mochymusic.ui.player.LyricsInterludeDots
 import com.mochyy.mochymusic.ui.player.LyricsLineState
@@ -103,8 +104,6 @@ import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.LyricsScreenViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlin.math.abs
 
@@ -250,20 +249,18 @@ internal fun VideoRegularLyrics(
     positionProvider: () -> Long,
     modifier: Modifier = Modifier,
 ) {
-    val connection = LocalPlayerConnection.current ?: return
+    LocalPlayerConnection.current ?: return
     val lines = lyrics.lines
     val usable = lines.isNotEmpty() && !lyrics.unsynced
-    // only the slot (which line, or a gap) comes from the position, so this recomposes once a line
-    val slot by remember(lines, connection) {
-        combine(connection.progressState, connection.lyricsOffsetMs) { progress, offsetMs ->
-            tickerSlot(lines, progress.position + offsetMs)
-        }.distinctUntilChanged()
-    }.collectAsState(initial = tickerSlot(lines, positionProvider()))
-    val anchor by remember(lines, connection) {
-        combine(connection.progressState, connection.lyricsOffsetMs) { progress, offsetMs ->
-            lyricAnchorIndex(lines, progress.position + offsetMs)
-        }.distinctUntilChanged()
-    }.collectAsState(initial = -1)
+    // only the slot (which line, or a gap) comes from the position, so this recomposes once a line;
+    // derived from the frame clock so it flips with the sweep instead of up to 66ms late on the poller
+    val framePosition = rememberFramePosition(positionProvider)
+    val slot by remember(lines) {
+        derivedStateOf { tickerSlot(lines, framePosition.value) }
+    }
+    val anchor by remember(lines) {
+        derivedStateOf { lyricAnchorIndex(lines, framePosition.value) }
+    }
     val useAgents = remember(lines) { usesAgentAlignment(lines) }
 
     // the line flies only into the row the lyrics pane rests on; anything else (a gap, the queue) just fades across
@@ -540,14 +537,13 @@ internal fun FollowingLyrics(
             return@Box
         }
 
-        // keep progress and offset as state holders so derived line indices stay live without recomposing on ticks
-        val progress = connection.progressState.collectAsState()
-        val offsetState = connection.lyricsOffsetMs.collectAsState()
+        // frame clock as state, so derived line indices flip with the sweep and stay live without recomposing on ticks
+        val framePosition = rememberFramePosition(positionProvider)
         val currentIndex by remember(lines, unsynced) {
-            derivedStateOf { if (unsynced) -1 else LyricsUtils.findCurrentLineIndex(lines, progress.value.position + offsetState.value) }
+            derivedStateOf { if (unsynced) -1 else LyricsUtils.findCurrentLineIndex(lines, framePosition.value) }
         }
         val anchorIndex by remember(lines, unsynced) {
-            derivedStateOf { if (unsynced) -1 else lyricAnchorIndex(lines, progress.value.position + offsetState.value) }
+            derivedStateOf { if (unsynced) -1 else lyricAnchorIndex(lines, framePosition.value) }
         }
         val rows = remember(lines) { buildLyricRows(lines) }
         val rowOfLine = remember(rows, lines) {
@@ -556,7 +552,7 @@ internal fun FollowingLyrics(
             }
         }
         val activeInterlude by remember(lines, rows) {
-            derivedStateOf { activeInterludeOf(rows, progress.value.position + offsetState.value) }
+            derivedStateOf { activeInterludeOf(rows, framePosition.value) }
         }
         val useAgents = remember(lines) { usesAgentAlignment(lines) }
         val anchorRow by remember(rowOfLine) { derivedStateOf { rowOfLine.getOrNull(anchorIndex) ?: -1 } }

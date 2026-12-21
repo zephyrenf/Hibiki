@@ -73,8 +73,6 @@ import com.mochyy.mochymusic.utils.rememberEnumPreference
 import com.mochyy.mochymusic.utils.rememberPreference
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlin.math.roundToInt
 import com.mochyy.mochymusic.ui.utils.AppMotion
@@ -199,11 +197,12 @@ internal fun MiniLyricsTicker(
     val positionProvider = remember(playerConnection) {
         PlaybackClock(playerConnection) { playerConnection.lyricsOffsetMs.value.toLong() }
     }
-    val slot by remember(lines, playerConnection) {
-        combine(playerConnection.progressState, playerConnection.lyricsOffsetMs) { progress, offsetMs ->
-            tickerSlot(lines, progress.position + offsetMs)
-        }.distinctUntilChanged()
-    }.collectAsState(initial = tickerSlot(lines, positionProvider()))
+    // derived from the frame clock, so the card's line rolls over on the same frame its sweep finishes
+    // instead of up to 66ms late on the position poller; only notifies when the slot actually changes
+    val framePosition = rememberFramePosition(positionProvider)
+    val slot by remember(lines) {
+        derivedStateOf { tickerSlot(lines, framePosition.value) }
+    }
 
     val (motionStyle) = rememberEnumPreference(LyricsMotionStyleKey, defaultValue = LyricsMotionStyle.MOTION)
     val waveEnabled = motionStyle.shaded

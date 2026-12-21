@@ -222,7 +222,12 @@ fun AddToPlaylistDialogOnline(
                 }
             }
 
-            itemsIndexed(filteredPlaylists) { index, playlist ->
+            // keyed by playlist id so searching/sorting moves rows instead of rebinding them in place (cover flicker)
+            itemsIndexed(
+                items = filteredPlaylists,
+                key = { _, playlist -> playlist.id },
+                contentType = { _, _ -> "playlist" },
+            ) { index, playlist ->
                 PlaylistListItem(
                     playlist = playlist,
                     shape = listItemShape(index = index + 1, count = totalItemsCount),

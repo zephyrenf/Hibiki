@@ -235,14 +235,12 @@ fun LyricsScreen(
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
     // start on the cached line so the opening spring never has to replace a loading page
     val lyricsEntity = playerConnection.currentLyrics.collectAsState().value?.takeIf { it.id == mediaMetadata?.id }
-    // kept as state rather than read here, so 15 hz position ticks only recalculate the derived line indices
-    val progress = playerConnection.progressState.collectAsState()
-    val lyricsOffsetMs = playerConnection.lyricsOffsetMs.collectAsState()
-
     // frame-accurate, so the sweep, the gap dots and backing vocals glide at the display's rate instead of stepping with the 66ms poller
     val positionProvider = remember(playerConnection) {
         PlaybackClock(playerConnection) { playerConnection.lyricsOffsetMs.value.toLong() }
     }
+    // the same clock as state, so the line indices below flip on the exact frame the sweep reaches a line
+    val framePosition = rememberFramePosition(positionProvider)
     val sheetDragging by rememberUpdatedState(isSheetDragging)
     val sheetDraggingProvider by rememberUpdatedState(isSheetDraggingProvider)
     val isDraggingNow = remember { { sheetDraggingProvider?.invoke() ?: sheetDragging } }
@@ -274,11 +272,11 @@ fun LyricsScreen(
     LyricsReadings(lines, mediaMetadata?.id, viewModel.database, lyricsEntity)
 
     val currentIndex by remember(lines, unsynced) {
-        derivedStateOf { if (unsynced) -1 else LyricsUtils.findCurrentLineIndex(lines, progress.value.position + lyricsOffsetMs.value) }
+        derivedStateOf { if (unsynced) -1 else LyricsUtils.findCurrentLineIndex(lines, framePosition.value) }
     }
 
     val anchorIndex by remember(lines, unsynced) {
-        derivedStateOf { if (unsynced) -1 else lyricAnchorIndex(lines, progress.value.position + lyricsOffsetMs.value) }
+        derivedStateOf { if (unsynced) -1 else lyricAnchorIndex(lines, framePosition.value) }
     }
 
     // pre-warm line wraps off the main thread once the list has measured, so scrolling past the first screenful hits the cache instead of measuring on the ui thread
@@ -314,7 +312,7 @@ fun LyricsScreen(
     var lastSongId by remember { mutableStateOf(mediaMetadata?.id) }
 
     // What the card is showing: the page's copy of it (a line, or the dots of a gap) is what the card grows into.
-    val cardSlot by remember(lines) { derivedStateOf { tickerSlot(lines, progress.value.position + lyricsOffsetMs.value) } }
+    val cardSlot by remember(lines) { derivedStateOf { tickerSlot(lines, framePosition.value) } }
     val cardLine by remember(lines) { derivedStateOf { if (cardSlot.kind == TickerSlot.LINE) cardSlot.index else -1 } }
     val cardGap by remember(lines) { derivedStateOf { if (cardSlot.kind == TickerSlot.GAP) cardSlot.index else NoCardGap } }
     // its row, read only inside layers so the card moving on doesn't recompose every row
@@ -480,7 +478,7 @@ fun LyricsScreen(
 
     /** Which gap, if any, is happening right now. [NoInterlude] when a line is being sung. */
     val activeInterlude by remember(lines, rows) {
-        derivedStateOf { activeInterludeOf(rows, progress.value.position + lyricsOffsetMs.value) }
+        derivedStateOf { activeInterludeOf(rows, framePosition.value) }
     }
 
     // only honour the agent tags when the song has more than one voice, untagged lines count as the lead voice and background vocals are left out so a solo track doesn't fake a second voice
@@ -857,11 +855,15 @@ internal fun lyricAnchorIndex(lines: List<LyricsEntry>, positionMs: Long): Int {
 }
 
 // the gap playing right now, or NoInterlude; it ends with the same lead-in the next line starts with, so the dots collapse on the very frame that line takes over
-internal fun activeInterludeOf(rows: List<LyricRow>, positionMs: Long): Int =
-    rows.firstOrNull {
-        it is LyricRow.Interlude && positionMs >= it.startMs &&
-            positionMs + LyricsUtils.LineLeadInMs < it.endMs
-    }?.let { (it as LyricRow.Interlude).afterIndex } ?: NoInterlude
+internal fun activeInterludeOf(rows: List<LyricRow>, positionMs: Long): Int {
+    // rows are in song order and this now runs every frame, so stop at the first gap still ahead
+    for (row in rows) {
+        if (row !is LyricRow.Interlude) continue
+        if (positionMs < row.startMs) return NoInterlude
+        if (positionMs + LyricsUtils.LineLeadInMs < row.endMs) return row.afterIndex
+    }
+    return NoInterlude
+}
 
 // left and right only mean something when the song really has more than one voice; untagged lines count as the lead, background ones don't count
 internal fun usesAgentAlignment(lines: List<LyricsEntry>): Boolean {
