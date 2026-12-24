@@ -76,7 +76,7 @@ class ArtistViewModel @Inject constructor(
     private val database: MusicDatabase,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
-    val artistId = savedStateHandle.get<String>("artistId")!!
+    val artistId = savedStateHandle.get<String>("artistId").orEmpty()
 
     // a page opened a moment ago comes straight back while the fresh copy loads
     private val _page = MutableStateFlow(ArtistPageCache.page(artistId))
@@ -132,7 +132,7 @@ class ArtistViewModel @Inject constructor(
                 ?: apple?.bannerUrl?.let { appleArtworkUrl(it, 2400, 600) },
             motionUrl = apple?.motionSquareUrl ?: apple?.motionVideoUrl ?: canvas,
             logoUrl = apple?.logoUrl?.let { url ->
-                val aspect = apple?.logoAspect ?: 3f
+                val aspect = (apple?.logoAspect ?: 3f).takeIf { it.isFinite() && it > 0f }?.coerceIn(0.6f, 12f) ?: 3f
                 appleArtworkUrl(url, 900, (900 / aspect).toInt().coerceAtLeast(1), format = "webp")
             },
             logoAspect = apple?.logoAspect,
@@ -140,7 +140,7 @@ class ArtistViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.Eagerly, ArtistPageCache.header(artistId))
 
     val release: StateFlow<ArtistRelease?> = combine(_page, _apple) { page, apple ->
-        page?.let { pickRelease(it, apple) }
+        page?.let { runCatching { pickRelease(it, apple) }.onFailure(::reportException).getOrNull() }
     }.stateIn(viewModelScope, SharingStarted.Lazily, null)
 
     /** whether the newest release is in the library, for the card's + button */
@@ -188,6 +188,15 @@ class ArtistViewModel @Inject constructor(
 
     fun fetchArtistsFromYTM() {
         viewModelScope.launch {
+            runCatching { fetchArtists() }.onFailure {
+                if (it is kotlinx.coroutines.CancellationException) throw it
+                if (_page.value == null) _loadFailed.value = true
+                reportException(it)
+            }
+        }
+    }
+
+    private suspend fun fetchArtists() {
             val hideExplicit = context.dataStore.get(HideExplicitKey, false)
             val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
             val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, true)
@@ -195,7 +204,7 @@ class ArtistViewModel @Inject constructor(
             if (withTimeoutOrNull(10_000) { CatalogBackend.isAvailable.first { it } } == null) {
                 // still no pack: say so, so the page offers a retry instead of loading forever
                 if (_page.value == null) _loadFailed.value = true
-                return@launch
+                return
             }
             // an artist saved without an online id (youtube uploads, local files) only has a made-up "LA…" id no source knows, so find the real one by name
             val onlineId = if (ArtistEntity.isGeneratedId(artistId)) {
@@ -206,7 +215,7 @@ class ArtistViewModel @Inject constructor(
             } else artistId
             if (onlineId == null) {
                 if (_page.value == null) _loadFailed.value = true
-                return@launch
+                return
             }
             CatalogBackend.artist(onlineId)
                 .onSuccess { page ->
@@ -225,7 +234,6 @@ class ArtistViewModel @Inject constructor(
                     if (_page.value == null) _loadFailed.value = true
                     reportException(it)
                 }
-        }
     }
 
     /** the library's heart: kept on this device, apart from following the channel on YouTube */

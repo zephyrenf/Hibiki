@@ -174,7 +174,7 @@ fun OnlineSearchScreen(
             }
         }
 
-        itemsIndexed(viewState.history, key = { _, it -> "history_${it.query}" }) { index, history ->
+        itemsIndexed(viewState.history.distinctBy { it.query }, key = { _, it -> "history_${it.query}" }) { index, history ->
             SuggestionItem(
                 query = history.query,
                 online = false,
@@ -214,7 +214,7 @@ fun OnlineSearchScreen(
             }
         }
 
-        itemsIndexed(viewState.suggestions, key = { _, it -> "suggestion_$it" }) { index, query ->
+        itemsIndexed(viewState.suggestions.distinct(), key = { _, it -> "suggestion_$it" }) { index, query ->
             SuggestionItem(
                 query = query,
                 online = true,
@@ -249,7 +249,7 @@ fun OnlineSearchScreen(
             }
         }
 
-        items(people, key = { "person_${it.id}" }, contentType = { "person" }) { person ->
+        items(people.distinctBy { it.id }, key = { "person_${it.id}" }, contentType = { "person" }) { person ->
             com.mochyy.mochymusic.ui.screens.social.PersonRow(
                 person = person,
                 isMe = false,
@@ -285,7 +285,7 @@ fun OnlineSearchScreen(
             }
         }
 
-        itemsIndexed(viewState.items, key = { _, it -> "item_${it.id}" }) { index, item ->
+        itemsIndexed(viewState.items.distinctBy { it.id }, key = { _, it -> "item_${it.id}" }) { index, item ->
             val active = when (item) {
                 is SongItem -> mediaMetadata?.id == item.id
                 is AlbumItem -> mediaMetadata?.album?.id == item.id

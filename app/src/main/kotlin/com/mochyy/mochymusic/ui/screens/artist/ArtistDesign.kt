@@ -320,8 +320,9 @@ internal fun ArtistAvatar(url: String?, modifier: Modifier = Modifier) {
             .background(BoneColor),
     ) {
         if (url != null) {
+            val context = LocalContext.current
             AsyncImage(
-                model = url,
+                model = remember(url) { ImageRequest.Builder(context).data(url).crossfade(180).build() },
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.lookCover().fillMaxSize(),
@@ -489,15 +490,15 @@ internal fun ArtistReleasePager(
         verticalAlignment = Alignment.Top,
         modifier = modifier.fillMaxWidth(),
     ) { index ->
-        when (pages[index]) {
-            0 -> ReleaseCard(
-                release = release!!,
+        when (pages.getOrNull(index)) {
+            0 -> release?.let { rel -> ReleaseCard(
+                release = rel,
                 saved = releaseSaved,
                 isPlaying = isReleasePlaying,
                 onClick = onReleaseClick,
                 onPlay = onReleasePlay,
                 onSave = onReleaseSave,
-            )
+            ) }
             else -> BioCard(name = artistName, bio = bio.orEmpty(), onClick = onBioClick)
         }
     }
@@ -560,8 +561,9 @@ private fun ReleaseCard(
                         .clip(TrackShape)
                         .background(BoneColor)
                 ) {
+                    val context = LocalContext.current
                     AsyncImage(
-                        model = release.thumbnailUrl,
+                        model = remember(release.thumbnailUrl) { ImageRequest.Builder(context).data(release.thumbnailUrl).crossfade(180).build() },
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.lookCover().fillMaxSize(),

@@ -309,7 +309,7 @@ fun ArtistItemsScreen(
                 }
             }
 
-            kind == ItemsKind.Videos && !gridMode -> items(rows, key = { it.id }, contentType = { "video_card" }) { item ->
+            kind == ItemsKind.Videos && !gridMode -> items(rows.distinctBy { it.id }, key = { it.id }, contentType = { "video_card" }) { item ->
                 val video = item as SongItem
                 val tidy = remember(video.id, artistName) { ArtistVideos.homeVideo(video, artistName) }
                 val active = video.id == mediaMetadata?.id

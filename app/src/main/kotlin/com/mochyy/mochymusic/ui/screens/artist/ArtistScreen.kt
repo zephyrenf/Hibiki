@@ -528,7 +528,7 @@ fun ArtistScreen(
                     }
 
                     // the songs and albums of theirs you've saved, which the old page kept behind a button
-                    val savedSongs = if (hideExplicit) librarySongs.filter { !it.song.explicit } else librarySongs
+                    val savedSongs = (if (hideExplicit) librarySongs.filter { !it.song.explicit } else librarySongs).distinctBy { it.id }
                     if (savedSongs.isNotEmpty()) {
                         librarySection(
                             songs = savedSongs,
@@ -561,6 +561,18 @@ fun ArtistScreen(
                                 }
                             },
                         )
+                    }
+
+                    // a page that loaded with nothing on it says so instead of leaving a blank screen
+                    if (page != null && page.sections.isEmpty() && savedSongs.isEmpty() && bio.isNullOrBlank()) {
+                        item(key = "empty", contentType = "empty") {
+                            Text(
+                                text = stringResource(R.string.genre_nothing_here),
+                                style = PlaylistStatsStyle,
+                                color = Color.White.copy(alpha = 0.7f),
+                                modifier = Modifier.padding(top = 40.dp, start = PlaylistInset, end = PlaylistInset),
+                            )
+                        }
                     }
 
                     if (!bio.isNullOrBlank() && showArtistDescription) {
@@ -739,7 +751,7 @@ private fun LazyListScope.artistShelves(
         item(key = "similar", contentType = "artist_row") {
             FeaturedArtistsRow(
                 artists = artists,
-                onArtistClick = { artist -> onOpen(section.items.first { it.id == artist.id }) },
+                onArtistClick = { artist -> section.items.firstOrNull { it.id == artist.id }?.let(onOpen) },
                 title = shelfTitles.similar,
                 onTitleClick = onSimilarTitle,
                 modifier = Modifier
@@ -926,7 +938,7 @@ private fun LazyListScope.librarySection(
                 contentPadding = PaddingValues(horizontal = PlaylistInset),
                 horizontalArrangement = Arrangement.spacedBy(HomeCardSpacing),
             ) {
-                items(items = albums, key = { it.id }) { album ->
+                items(items = albums.distinctBy { it.id }, key = { it.id }) { album ->
                     HomeCoverCard(
                         title = album.album.title,
                         subtitle = album.album.year?.toString(),

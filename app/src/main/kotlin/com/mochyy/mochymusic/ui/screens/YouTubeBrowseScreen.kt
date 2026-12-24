@@ -83,7 +83,7 @@ fun YouTubeBrowseScreen(
         }
 
         items(
-            items = allItems,
+            items = allItems.distinctBy { it.id },
             key = { it.id },
             contentType = { it::class }
         ) { item ->

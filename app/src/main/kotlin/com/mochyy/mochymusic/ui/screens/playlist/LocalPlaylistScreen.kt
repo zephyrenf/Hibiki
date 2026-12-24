@@ -1023,7 +1023,7 @@ fun LocalPlaylistScreen(
                             horizontalArrangement = Arrangement.spacedBy(15.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            items(relatedPlaylists, key = { it.id }) { related ->
+                            items(relatedPlaylists.distinctBy { it.id }, key = { it.id }) { related ->
                                 // no clip on the whole card since its rounded corner cut into the song count under the cover, the press shows home's highlight around it instead
                                 Column(
                                     modifier = Modifier
