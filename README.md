@@ -43,6 +43,20 @@ Requires **Android 7.0 (API 24)** or newer. Hibiki checks GitHub Releases for up
 - **Private by design** — no ads, no tracking, your library stays on your device
 - **Open source** under GPL-3.0
 
+## Screenshots
+
+<div align="center">
+
+<img src="docs/assets/screenshots/home.jpg" alt="Hibiki home screen" width="180">
+<img src="docs/assets/screenshots/player.jpg" alt="Hibiki player screen" width="180">
+<img src="docs/assets/screenshots/lyrics.jpg" alt="Hibiki synced lyrics screen" width="180">
+<img src="docs/assets/screenshots/equalizer.jpg" alt="Hibiki equalizer screen" width="180">
+
+<img src="docs/assets/screenshots/search.jpg" alt="Hibiki search screen" width="180">
+<img src="docs/assets/screenshots/modules.jpg" alt="Hibiki module manager screen" width="180">
+
+</div>
+
 ## Build from source
 
 Requirements: **JDK 21** and the Android SDK.

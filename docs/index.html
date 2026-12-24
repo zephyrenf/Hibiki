@@ -164,6 +164,22 @@ h2{font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1.1;font
 .card h3{font-size:1.12rem;letter-spacing:-.01em;margin-bottom:8px}
 .card p{color:var(--muted);font-size:.96rem}
 
+
+/* ---------- Screenshots gallery ---------- */
+.shots{display:flex;gap:22px;margin-top:64px;overflow-x:auto;padding:10px 4px 26px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.22) transparent}
+.shots::-webkit-scrollbar{height:6px}
+.shots::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+.shot{flex:0 0 auto;width:min(252px,72vw);scroll-snap-align:center;text-align:center}
+.shot .frame{border-radius:36px;padding:9px;background:linear-gradient(160deg,#3a3a42,#101014 40%,#26262e);
+  box-shadow:0 34px 80px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.14);
+  transition:transform .3s ease}
+.shot:hover .frame{transform:translateY(-6px)}
+.shot img{width:100%;height:auto;border-radius:28px}
+.shot figcaption{margin-top:18px;font-weight:650;font-size:1rem;letter-spacing:-.01em}
+.shot figcaption span{display:block;color:var(--muted);font-weight:400;font-size:.92rem;margin-top:3px}
+
 /* ---------- Download ---------- */
 .download{background:radial-gradient(880px 460px at 50% -60px,rgba(56,189,248,.13),transparent 65%),var(--bg2);
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -364,6 +380,21 @@ Hibiki is open source, so you never have to take our word for it.</p>
 <article class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/></svg></div><h3>Material You design</h3><p>A modern interface that adapts to your wallpaper and style, with themes for every mood.</p></article>
 <article class="card reveal d1"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M3 16h18v4h-2.5M3 20h2.5"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg></div><h3>Android Auto</h3><p>Take Hibiki on the road — browse your library and control playback safely from your car display.</p></article>
 <article class="card reveal d2"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3>Open source</h3><p>Free and open-source under GPL-3.0. Read the code, build it yourself, or contribute on GitHub.</p></article>
+</div>
+</div></section>
+
+
+<section style="padding-top:0" id="screenshots"><div class="wrap">
+<p class="kicker reveal">Screenshots</p>
+<h2 class="reveal d1">See it <span class="grad">in action.</span></h2>
+<p class="lead reveal d2">Real screens from the app — no mockups, no filters.</p>
+<div class="shots">
+<figure class="shot reveal"><div class="frame"><img src="assets/screenshots/home.jpg" alt="Hibiki home screen with recently played songs" loading="lazy" width="720" height="1521"></div><figcaption>Home<span>Your music, front and centre</span></figcaption></figure>
+<figure class="shot reveal"><div class="frame"><img src="assets/screenshots/player.jpg" alt="Hibiki player screen" loading="lazy" width="720" height="1521"></div><figcaption>Now playing<span>Full-screen, immersive playback</span></figcaption></figure>
+<figure class="shot reveal"><div class="frame"><img src="assets/screenshots/lyrics.jpg" alt="Hibiki synced lyrics screen" loading="lazy" width="720" height="1521"></div><figcaption>Synced lyrics<span>Every word, right on time</span></figcaption></figure>
+<figure class="shot reveal"><div class="frame"><img src="assets/screenshots/equalizer.jpg" alt="Hibiki equalizer screen" loading="lazy" width="720" height="1521"></div><figcaption>Studio equalizer<span>Shape the sound your way</span></figcaption></figure>
+<figure class="shot reveal"><div class="frame"><img src="assets/screenshots/search.jpg" alt="Hibiki search screen" loading="lazy" width="720" height="1521"></div><figcaption>Search<span>Find any song in seconds</span></figcaption></figure>
+<figure class="shot reveal"><div class="frame"><img src="assets/screenshots/modules.jpg" alt="Hibiki module manager screen" loading="lazy" width="720" height="1521"></div><figcaption>Modules<span>Extend Hibiki your way</span></figcaption></figure>
 </div>
 </div></section>
 
