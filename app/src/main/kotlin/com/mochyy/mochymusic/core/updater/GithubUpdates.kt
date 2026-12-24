@@ -18,8 +18,8 @@ const val GithubRepo = "Hibiki"
 const val GithubProfileUrl = "https://github.com/$GithubOwner"
 const val GithubRepoUrl = "https://github.com/$GithubOwner/$GithubRepo"
 const val InstagramUrl = "https://www.instagram.com/zephyrenf/"
-// Threads names follow the Instagram one
-const val ThreadsUrl = "https://www.threads.net/@zephcosmic"
+// dev space hides the threads row while this is blank
+const val ThreadsUrl = ""
 // dev spaces hides the discord row while this is blank
 const val DiscordUrl = ""
 
