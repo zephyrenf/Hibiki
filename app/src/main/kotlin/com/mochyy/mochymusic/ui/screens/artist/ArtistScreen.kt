@@ -564,7 +564,7 @@ fun ArtistScreen(
                     }
 
                     // a page that loaded with nothing on it says so instead of leaving a blank screen
-                    if (page != null && page.sections.isEmpty() && savedSongs.isEmpty() && bio.isNullOrBlank()) {
+                    if (page?.sections?.isEmpty() == true && savedSongs.isEmpty() && bio.isNullOrBlank()) {
                         item(key = "empty", contentType = "empty") {
                             Text(
                                 text = stringResource(R.string.genre_nothing_here),
